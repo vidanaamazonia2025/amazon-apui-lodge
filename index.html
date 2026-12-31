@@ -385,6 +385,11 @@ footer a{color:var(--ambar2);text-decoration:none;padding:6px 0;display:inline-b
 @keyframes zapPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media(max-width:480px){.zap-fixo{right:12px;padding-left:14px;gap:9px}.zap-fixo .zap-cta{font-size:.84rem;max-width:148px}}
 @media(prefers-reduced-motion:reduce){.zap-fixo .zap-icone{animation:none}}
+.btn-insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;box-shadow:0 10px 26px rgba(220,39,67,.35);display:inline-flex;align-items:center;gap:9px}.btn-insta:hover{filter:brightness(1.08)}.btn-insta svg{width:20px;height:20px;flex:0 0 auto}
+.insta-fixo{position:fixed;right:18px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:52px;height:52px;border-radius:50%;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35);text-decoration:none;border:2px solid #fff}
+.insta-fixo svg{width:27px;height:27px}
+@media(max-width:480px){.insta-fixo{right:12px;bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
 .idiomas{display:flex;align-items:center;gap:2px;background:rgba(11,42,28,.55);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px;backdrop-filter:blur(4px)}
 .marca{flex-shrink:0}.marca b,.menu a{white-space:nowrap}
 .idiomas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:43px;padding:4px 0 3px;border:0;border-radius:999px;background:transparent;cursor:pointer;color:#fff;font-family:inherit;font-size:.68rem;font-weight:700;line-height:1;letter-spacing:.07em;opacity:.78;filter:saturate(.8);transition:opacity .18s,background .18s,transform .18s,filter .18s}
@@ -433,6 +438,7 @@ footer a{color:var(--ambar2);text-decoration:none;padding:6px 0;display:inline-b
     <p>Um flutuante novinho e espetacular, 100% sobre as águas no meio do Lago do Tracajá — sem contato com a terra. Pousada familiar tocada pela Dani, pelo Júnior e pelo Léo. E o pacote de pesca é <strong>all inclusive</strong>: você só precisa chegar a Manaus — de Manaus em diante é tudo com a família.</p>
     <div class="acoes">
       <a class="btn btn-zap" href="#reserva">Pedir reserva no WhatsApp</a>
+      <a class="btn btn-insta" href="https://www.instagram.com/amazonapuilodge" target="_blank" rel="noopener" aria-label="Instagram @amazonapuilodge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="#fff" stroke="none"/></svg>Instagram</a>
       <a class="btn btn-claro" href="#galeria">Galeria</a>
       <a class="btn btn-claro" href="#familia">Conhecer a família</a>
     </div>
@@ -889,6 +895,8 @@ footer a{color:var(--ambar2);text-decoration:none;padding:6px 0;display:inline-b
     </div>
   </div>
 </footer>
+
+<a class="insta-fixo" href="https://www.instagram.com/amazonapuilodge" target="_blank" rel="noopener" aria-label="Instagram @amazonapuilodge" title="Instagram @amazonapuilodge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="#fff" stroke="none"/></svg></a>
 
 <a class="zap-fixo" href="https://wa.me/5592992242494?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Amazon%20Apu%C3%AD%20Lodge." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp com a Amazon Apuí Lodge">
   <span class="zap-cta" id="zap-cta">O <b>troféu da sua vida</b> te espera aqui</span>
