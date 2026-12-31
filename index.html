@@ -687,6 +687,9 @@ body.na-abertura .abertura{display:flex}
 .abertura .card.pesca img{object-position:68% 38%}
 .abertura .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 34%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.92) 100%)}
 .abertura .card:hover{transform:translateY(-5px);border-color:rgba(242,176,74,.8)}
+/* card escolhido no primeiro toque: acende enquanto o canto toca
+   (~2s na abertura) e só então entra — sinal de que o toque pegou */
+.abertura .card.escolhido{border-color:rgba(242,176,74,.95);box-shadow:0 0 0 3px rgba(242,176,74,.55),0 30px 70px rgba(0,0,0,.65)}
 .abertura .card:hover img{transform:scale(1.06)}
 .abertura .card:focus-visible{outline:3px solid var(--ambar2);outline-offset:4px}
 .abertura .card .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:26px 28px}
@@ -1852,7 +1855,29 @@ function aplicarIdioma(lang){
 (function(){
   var secoesEco={experiencias:1,bioma:1,'faq-eco':1};
   var secoesPesca={pesca:1,seguranca:1,epoca:1,faq:1};
+  /* POR QUE FICAVA SEM SOM: o navegador bloqueia áudio automático,
+     então o canto só pode começar no primeiro toque — e o primeiro
+     toque de quase todo mundo é justamente num card, que entrava na
+     página e calava o som no mesmo instante, antes de ouvir nada.
+     Correção, sem botão visível: o primeiro toque em qualquer lugar
+     da abertura (inclusive num card) só liga o som e segura a
+     abertura por ~2s ouvindo o canto; se o toque foi num card, entra
+     sozinho na experiência escolhida ao fim desses 2s. Quem já tocou,
+     ouviu os 2s e depois escolhe, entra na hora. */
+  var somDesde=null,entradaTimer=null,modoPendente=null;
+  function registrarToque(){
+    if(somDesde===null&&document.body.classList.contains('na-abertura'))somDesde=Date.now();
+  }
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){
+    document.addEventListener(ev,registrarToque,{passive:true,capture:true});
+  });
+  function cancelarEntrada(){
+    if(entradaTimer)clearTimeout(entradaTimer);
+    entradaTimer=null;modoPendente=null;
+    document.querySelectorAll('[data-escolha].escolhido').forEach(function(a){a.classList.remove('escolhido');});
+  }
   function abrir(modo,empurrar){
+    cancelarEntrada();
     if(window.SomMata)window.SomMata.sair();
     document.body.classList.remove('na-abertura');
     document.body.setAttribute('data-modo',modo);
@@ -1862,6 +1887,10 @@ function aplicarIdioma(lang){
     window.scrollTo(0,0);
   }
   function voltarAbertura(empurrar){
+    cancelarEntrada();
+    /* volta por clique (gesto): o som recomeça já, conta os 2s daqui;
+       volta sem gesto (botão voltar/hash): os 2s contam do 1º toque */
+    somDesde=empurrar?Date.now():null;
     document.body.classList.add('na-abertura');
     if(window.SomMata)window.SomMata.voltar();
     document.title='Amazon Apuí Lodge — Pesca esportiva e ecoturismo no Lago do Tracajá, Careiro/AM';
@@ -1885,7 +1914,27 @@ function aplicarIdioma(lang){
     if(el)setTimeout(function(){el.scrollIntoView();},30);
   }
   document.querySelectorAll('[data-escolha]').forEach(function(a){
-    a.addEventListener('click',function(ev){ev.preventDefault();abrir(a.getAttribute('data-escolha'),true);});
+    a.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var modo=a.getAttribute('data-escolha');
+      if(somDesde===null)somDesde=Date.now();
+      var espera=2000-(Date.now()-somDesde);
+      if(espera<=0){abrir(modo,true);return;}
+      /* primeiro toque foi neste card (ou há menos de 2s): garante o
+         som ligado, acende o card escolhido e entra sozinho quando
+         completar ~2s de canto na abertura */
+      if(window.SomMata)window.SomMata.voltar();
+      document.querySelectorAll('[data-escolha].escolhido').forEach(function(o){o.classList.remove('escolhido');});
+      a.classList.add('escolhido');
+      modoPendente=modo;
+      if(!entradaTimer){
+        entradaTimer=setTimeout(function(){
+          entradaTimer=null;
+          var m=modoPendente;modoPendente=null;
+          if(m&&document.body.classList.contains('na-abertura'))abrir(m,true);
+        },espera);
+      }
+    });
   });
   document.querySelectorAll('[data-voltar-abertura]').forEach(function(a){
     a.addEventListener('click',function(ev){ev.preventDefault();voltarAbertura(true);});
